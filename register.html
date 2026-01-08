@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Create Account</h2>
+  <p>Register using your college email</p>
+
+  <form>
+    <input id="fullName" type="text" placeholder="Full Name" required>
+    <input id="email" type="email" placeholder="College Email" required>
+    <input id="idNo" type="text" placeholder="Roll No / Faculty ID" required>
+    <input id="password" type="password" placeholder="Password" required>
+
+    <button class="btn-primary" type="button" id="registerBtn">Register</button>
+  </form>
+
+  <div class="divider">OR</div>
+
+  <button class="btn-google" id="googleRegisterBtn">
+    <img src="https://www.svgrepo.com/show/475656/google-color.svg">
+    Sign up with Google
+  </button>
+
+  <p class="auth-footer">
+    Already have an account?
+    <a href="login.html?role=student">Login</a>
+  </p>
+  <div class="auth-back-link">
+    <a href="index.html" class="auth-back">⬅ Back to Edutrack Dashboard</a>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    createUserWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const params = new URLSearchParams(window.location.search);
+  let role = params.get("role") || sessionStorage.getItem("role") || "student";
+  sessionStorage.setItem("role", role);
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBGseJczu1H9VaICvKOaLk1yB-ib697Wwc",
+    authDomain: "edutrack-657ba.firebaseapp.com",
+    projectId: "edutrack-657ba",
+    storageBucket: "edutrack-657ba.appspot.com",
+    messagingSenderId: "1038660917572",
+    appId: "1:1038660917572:web:11fff423975f5a06369f11"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  document.getElementById('registerBtn').addEventListener('click', async () => {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+      alert('Please enter email and password');
+      return;
+    }
+
+    if (!email.endsWith('@svecw.edu.in')) {
+      alert('Use college email only');
+      return;
+    }
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      sessionStorage.setItem('role', role);
+      window.location.href = role === 'faculty' ? 'fh_role.html' : 's_dashboard.html';
+    } catch (e) {
+      alert('Registration failed: ' + e.message);
+    }
+  });
+
+  document.getElementById('googleRegisterBtn').addEventListener('click', async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      if (!user.email.endsWith('@svecw.edu.in')) {
+        alert('Use college email only');
+        await signOut(auth);
+        return;
+      }
+
+      sessionStorage.setItem('role', role);
+      window.location.href = role === 'faculty' ? 'fh_role.html' : 's_dashboard.html';
+    } catch (error) {
+      alert('Google Sign-Up failed: ' + error.message);
+    }
+  });
+</script>
+
+</body>
+</html>

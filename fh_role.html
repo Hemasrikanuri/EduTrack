@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Role</title>
+
+  <link rel="stylesheet" href="fh_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Select Your Role</h2>
+  <p>Please choose how you want to continue</p>
+
+  <!-- Role Selection Buttons -->
+  <div class="role-group">
+    <button class="role-btn faculty" onclick="selectRole('faculty')" id="facultyBtn">
+      Faculty
+    </button>
+
+    <button class="role-btn hod" onclick="selectRole('hod')" id="hodBtn">
+      HOD
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-buttons">
+    <a href="login.html?role=faculty" class="btn-back">Back</a>
+    <button class="btn-next" onclick="goNext()">Next</button>
+  </div>
+</div>
+
+<script>
+let selectedRole = "";
+
+function selectRole(role) {
+  selectedRole = role;
+
+  document.getElementById("facultyBtn").classList.remove("active");
+  document.getElementById("hodBtn").classList.remove("active");
+
+  if (role === "faculty") {
+    document.getElementById("facultyBtn").classList.add("active");
+  } else {
+    document.getElementById("hodBtn").classList.add("active");
+  }
+  // note: keep the original index-level role in sessionStorage (student|faculty)
+}
+
+function goBack() {
+    // go back to login and rely on sessionStorage to preselect the index choice
+    window.location.href = "login.html";
+}
+
+function goNext() {
+  if (selectedRole === "") {
+    alert("Please select a role to continue");
+    return;
+  }
+
+  if (selectedRole === "faculty") {
+    window.location.href = "f_dashboard.html";
+  } else {
+    window.location.href = "h_dashboard.html";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDG | Smart Attendance</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <div class="logo">EduTrack</div>
+    <nav class="nav-actions">
+      <a href="choose_role.html?action=login" class="nav-btn">Login</a>
+      <a href="choose_role.html?action=register" class="nav-btn primary">Register</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content animate-fade">
+    <h1>
+      Smart Attendance
+      <br>
+      <span>& Faculty Leave Management</span>
+    </h1>
+
+    <p>
+      Predict future attendance, manage faculty leave, and update timetables automatically using Google-powered secure services.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="login.html?role=student" class="btn student" onclick="sessionStorage.setItem('role','student')">Student</a>
+      <a href="login.html?role=faculty" class="btn faculty" onclick="sessionStorage.setItem('role','faculty')">Faculty</a>
+    </div>
+    </div>
+
+        <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+          alt="Students collaborating in classroom">
+      </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <div class="logo">EduTrack</div>
+      <p class="muted">Smart Attendance & Faculty Leave Management — secure, simple, and trusted.</p>
+    </div>
+    <div class="footer-right">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Features + CTA -->
+<section class="features-section">
+  <div class="container features-inner">
+    <h3 class="section-title">Designed for Students, Faculty & HODs</h3>
+    <p class="section-sub">Fast, secure attendance prediction and simple leave management — made for colleges.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7v6c0 5 5 9 10 9s10-4 10-9V7l-10-5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Secure Sign-In</h4>
+        <p>Sign in with your college Google account — authentication and data protection built in.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Smart Analytics</h4>
+        <p>Predict attendance trends and get actionable reports for better planning.</p>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18v10H3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4>Timetable & Leave</h4>
+        <p>Update timetables and manage faculty leave with minimal effort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <strong>Ready to get started?</strong>
+      <p class="muted">Create an account or sign in to begin managing attendance and leave.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="nav-btn primary" href="choose_role.html?action=register">Get Started</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

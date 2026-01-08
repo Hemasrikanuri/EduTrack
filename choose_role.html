@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Role</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Who is using EduTrack?</h2>
+  <p>Select your role to continue</p>
+
+  <div class="role-buttons">
+    <button class="btn student" id="studentBtn">I'm a Student</button>
+    <button class="btn faculty" id="facultyBtn">I'm Faculty</button>
+  </div>
+
+  <div class="auth-back-link">
+    <a href="index.html" class="auth-back cancel-link">Cancel</a>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const action = params.get('action') === 'register' ? 'register' : 'login';
+
+  function go(role) {
+    sessionStorage.setItem('role', role);
+    window.location.href = `${action}.html?role=${role}`;
+  }
+
+  document.getElementById('studentBtn').addEventListener('click', () => go('student'));
+  document.getElementById('facultyBtn').addEventListener('click', () => go('faculty'));
+</script>
+
+</body>
+</html>

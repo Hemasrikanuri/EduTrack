@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Login</h2>
+  <p>Use your college credentials</p>
+
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="College Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button class="btn-primary" type="button" id="emailLoginBtn">Login</button>
+  </form>
+
+  <div class="divider">OR</div>
+
+  <button class="btn-google" id="googleLoginBtn">
+    <img src="https://www.svgrepo.com/show/475656/google-color.svg">
+    Sign in with Google
+  </button>
+
+  <p class="auth-footer">
+    Don’t have an account?
+    <a href="register.html">Register</a>
+  </p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* 🔥 FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyBGseJczu1H9VaICvKOaLk1yB-ib697Wwc",
+  authDomain: "edutrack-657ba.firebaseapp.com",
+  projectId: "edutrack-657ba",
+  storageBucket: "edutrack-657ba.appspot.com",
+  messagingSenderId: "1038660917572",
+  appId: "1:1038660917572:web:11fff423975f5a06369f11"
+};
+
+/* 🔥 INIT */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+/* 🔁 ROLE-BASED REDIRECT */
+async function redirectUser(user) {
+  const userRef = doc(db, "users", user.uid);
+  let snap = await getDoc(userRef);
+  let role;
+
+  if (!snap.exists()) {
+    // First-time login, assign role based on email or default
+    if(user.email.endsWith("@svecw.edu.in")){
+      if(user.email.startsWith("hod")) role = "hod";       // e.g., hod@college
+      else if(user.email.startsWith("45")) role = "faculty"; // e.g., fac@college
+      else role = "student";
+    } else {
+      alert("Use college email only");
+      return;
+    }
+    await setDoc(userRef, { role });
+  } else {
+    role = snap.data().role;
+  }
+
+  // Redirect
+  if(role === "student") window.location.href = "s_dashboard.html";
+  else if(role === "faculty") window.location.href = "f_dashboard.html";
+  else if(role === "hod") window.location.href = "h_dashboard.html";
+  else alert("Invalid role");
+}
+
+/* ✅ EMAIL LOGIN */
+document.getElementById("emailLoginBtn").addEventListener("click", async () => {
+  try {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    await redirectUser(result.user);
+
+  } catch (err) {
+    alert("Login failed: " + err.message);
+  }
+});
+
+/* ✅ GOOGLE LOGIN */
+document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    await redirectUser(result.user);
+
+  } catch (err) {
+    alert("Google Sign-In failed: " + err.message);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Attendance Predictor</title>
+    <link rel="stylesheet" href="s_style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Future Attendance Predictor</h2>
+
+        <input type="number" id="totalClasses" placeholder="Total periods held till now">
+        <input type="number" id="attendedClasses" placeholder="Periods you attended">
+        <input type="number" id="numDays" placeholder="Number of future days" min="1" max="30">
+        <input type="number" id="periodsPerDay" placeholder="Number of periods per day" value="7" min="1" max="10">
+
+        <button onclick="generateDays()">Generate Future Days</button>
+
+        <div id="futureDays"></div>
+
+        <button onclick="predictAttendance()">Predict</button>
+
+        <h3>Predicted Attendance:</h3>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script src="s_attendance.js"></script>
+</body>
+</html>

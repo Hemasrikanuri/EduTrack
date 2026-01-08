@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Today's Timetable</title>
+  <link rel="stylesheet" href="s_style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+  <h2>Today's Timetable</h2>
+  <p>Select your department</p>
+
+  <select id="dept">
+    <option value="">-- Select Department --</option>
+    <option value="AI&DS">AI & DS</option>
+    <option value="CSE">CSE</option>
+    <option value="ECE">ECE</option>
+    <option value="IT">IT</option>
+    <option value="AI&ML">AI & ML</option>
+  </select>
+
+  <button class="btn-primary" onclick="showTimetable()">View Timetable</button>
+
+  <div id="table"></div>
+
+  <p class="auth-footer">
+    <a href="s_dashboard.html">⬅ Back to Dashboard</a>
+  </p>
+</div>
+
+<script>
+function showTimetable() {
+  let dept = document.getElementById("dept").value;
+  if (!dept) return;
+
+  document.getElementById("table").innerHTML = `
+    <h4>${dept} Department</h4>
+    <ul>
+      <li>9:00 - 10:00 → ML</li>
+      <li>10:00 - 11:00 → Data Science</li>
+      <li>11:15 - 12:15 → AI Lab</li>
+      <li>1:15 - 2:15 → Python</li>
+    </ul>
+  `;
+}
+</script>
+
+</body>
+</html>

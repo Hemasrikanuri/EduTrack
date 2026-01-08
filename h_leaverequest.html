@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leave Requests</title>
+
+  <link rel="stylesheet" href="h_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-body">
+
+<div class="requests-container">
+  <h2>Faculty Leave Requests</h2>
+  <p>Approve or reject faculty leave applications</p>
+
+  <!-- Dynamic Requests -->
+  <div id="requestList"></div>
+
+  <div class="back-link">
+    <a href="h_dashboard.html">⬅ Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Load HOD leave script as module (uses modular SDK and real-time listener) -->
+<script type="module" src="hod_leave.js"></script>
+
+</body>
+</html>
